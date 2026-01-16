@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rankhangtola.backend.mapper.ImageMapper">
+    <resultMap id="BaseResultMap" type="com.rankhangtola.backend.entity.Image">
+        <id column="id" property="id" />
+        <result column="file_name" property="fileName" />
+        <result column="file_path" property="filePath" />
+        <result column="file_url" property="fileUrl" />
+        <result column="project_id" property="projectId" />
+        <result column="rank_level" property="rankLevel" />
+        <result column="position" property="position" />
+        <result column="row_position" property="rowPosition" />
+        <result column="is_in_rank" property="isInRank" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.rankhangtola.backend.entity.Image" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO image (file_name, file_path, file_url, project_id, rank_level, position, row_position, is_in_rank)
+        VALUES (#{fileName}, #{filePath}, #{fileUrl}, #{projectId}, #{rankLevel}, #{position}, #{rowPosition}, #{isInRank})
+    </insert>
+
+    <update id="update" parameterType="com.rankhangtola.backend.entity.Image">
+        UPDATE image
+        SET file_name = #{fileName},
+            file_path = #{filePath},
+            file_url = #{fileUrl},
+            project_id = #{projectId},
+            rank_level = #{rankLevel},
+            position = #{position},
+            row_position = #{rowPosition},
+            is_in_rank = #{isInRank}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM image WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM image WHERE id = #{id}
+    </select>
+
+    <select id="selectByProjectId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM image WHERE project_id = #{projectId}
+    </select>
+
+    <update id="batchUpdate" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE image
+            SET rank_level = #{item.rankLevel},
+                position = #{item.position},
+                row_position = #{item.rowPosition},
+                is_in_rank = #{item.isInRank}
+            WHERE id = #{item.id}
+        </foreach>
+    </update>
+</mapper>
